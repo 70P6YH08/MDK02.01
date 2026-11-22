@@ -1,9 +1,4 @@
-﻿using PractWorkLibrary.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace PractWorkLibrary.DTOs
+﻿namespace PractLibrary.DTOs
 {
     public class CreateUserDto
     {

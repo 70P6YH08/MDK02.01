@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PractWorkLibrary.Models;
+using PractLibrary.Models;
 
-namespace PractWorkLibrary.Contexts
+namespace PractLibrary.Contexts
 {
     public class PractWorkDbContext : DbContext
     {

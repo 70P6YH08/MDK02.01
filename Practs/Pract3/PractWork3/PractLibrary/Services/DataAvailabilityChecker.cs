@@ -1,26 +1,21 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PractWorkLibrary.Contexts;
+using PractLibrary.Contexts;
 
-namespace PractWorkLibrary.Services
+namespace PractLibrary.Services
 {
-    public class DataAvailabilityChecker
+    public class DataAvailabilityChecker(PractWorkDbContext context)
     {
-        private readonly PractWorkDbContext _context;
-        public DataAvailabilityChecker(PractWorkDbContext context)
-        {
-            _context = context;
-        }
 
         private async Task<(bool isAvailable, string? error)> IsAvailableLoginAsync(string login, int? userId = null)
-            => !await _context.Users.AnyAsync(u => u.Login == login && (userId == null || u.Id != userId))
+            => !await context.Users.AnyAsync(u => u.Login == login && (userId == null || u.Id != userId))
                 ? (true, null)
                 : (false, "Такой логин занят");
         private async Task<(bool isAvailable, string? error)> IsAvailableEmailAsync(string email, int? userId = null)
-            => !await _context.Users.AnyAsync(u => u.Email == email && (userId == null || u.Id != userId))
+            => !await context.Users.AnyAsync(u => u.Email == email && (userId == null || u.Id != userId))
                 ? (true, null)
                 : (false, "Такая почта занята");
         private async Task<(bool isAvailable, string? error)> IsAvailablePhoneNumberAsync(string phoneNumber, int? userId = null)
-            => !await _context.Users.AnyAsync(u => u.PhoneNumber == phoneNumber && (userId == null || u.Id != userId))
+            => !await context.Users.AnyAsync(u => u.PhoneNumber == phoneNumber && (userId == null || u.Id != userId))
                 ? (true, null)
                 : (false, "Такой номер телефона занят");
 

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace PractWorkLibrary.Models
+﻿namespace PractLibrary.Models
 {
     public class User
     {

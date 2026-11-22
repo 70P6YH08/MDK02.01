@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="PractLibrary/PractLibrary.csproj" Id="c2c91d7b-26f6-4655-8af5-6b54d0d32a32" />
-  <Project Path="Task2/Task2.csproj" Id="1d42e3d6-3674-43eb-bd43-5e9c7c0e6f07" />
+  <Project Path="Task1/Task1.csproj" Id="1efc230f-9053-4f66-8cf4-f96e4c390d26" />
+  <Project Path="Task2/Task2.csproj" Id="cad1ea0e-d176-409d-8a39-988f16638006" />
 </Solution>

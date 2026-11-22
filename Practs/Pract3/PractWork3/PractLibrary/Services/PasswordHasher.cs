@@ -1,4 +1,4 @@
-﻿namespace PractWorkLibrary.Services
+﻿namespace PractLibrary.Services
 {
     public class PasswordHasher
     {

@@ -1,4 +1,4 @@
-﻿namespace PractWorkLibrary.DTOs
+﻿namespace PractLibrary.DTOs
 {
     public class UpdateUserDto
     {

@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace PractWorkLibrary.Services
+namespace PractLibrary.Services
 {
     public class DataValidator
     {

@@ -1,50 +1,63 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PractLibrary.DTOs;
-using PractWorkLibrary.Contexts;
-using PractWorkLibrary.DTOs;
-using PractWorkLibrary.Models;
+using PractLibrary.Contexts;
+using PractLibrary.Models;
 using System.ComponentModel.DataAnnotations;
 
-namespace PractWorkLibrary.Services
+namespace PractLibrary.Services
 {
-    public class UserService
+    public class UserService(
+        PractWorkDbContext practWorkDbContext,
+        DataValidator dataValidator,
+        PasswordHasher passwordHasher,
+        DataAvailabilityChecker dataAvailabilityChecker
+            )
     {
-        private PractWorkDbContext _practWorkDbContext;
-        private DataValidator _dataValidator;
-        private PasswordHasher _passwordHasher;
-        private DataAvailabilityChecker _dataAvailabilityChecker;
+        public async Task<int> GetUsersCountAsync()
+            => await practWorkDbContext.Users.CountAsync();
 
-        public UserService(
-            PractWorkDbContext practWorkDbContext,
-            DataValidator dataValidator,
-            PasswordHasher passwordHasher,
-            DataAvailabilityChecker dataAvailabilityChecker
+        public async Task<List<UserDto>?> GetUserDtosAsync(
+            int pageNumber,
+            int pageSize,
+            string? filter = "",
+            string? sortBy = "Login",
+            bool isDesc = false
             )
         {
-            _practWorkDbContext = practWorkDbContext;
-            _dataValidator = dataValidator;
-            _passwordHasher = passwordHasher;
-            _dataAvailabilityChecker = dataAvailabilityChecker;
-        }
-
-        public async Task<int> GetUsersCountAsync()
-            => await _practWorkDbContext.Users.CountAsync();
-
-        public async Task<List<UserDto>?> GetUserDtosAsync(int pageNumber, int pageSize)
-            => await _practWorkDbContext.Users
-                .Include(u => u.Role)
+            var users = practWorkDbContext.Users
+                .Where(u => u.FirstName.Contains(filter)
+                    || u.Login.Contains(filter)
+                    || u.Role.Name.Contains(filter))
                 .Select(u => new UserDto
                 {
                     FirstName = u.FirstName,
                     Login = u.Login,
                     UserRole = u.Role.Name
-                })
-                .OrderBy(u => u.Login)
+                });
+
+            users = sortBy switch
+            {
+                "Role" => isDesc
+                    ? users.OrderByDescending(u => u.UserRole)
+                    : users.OrderBy(u => u.UserRole),
+
+                "Name" => isDesc
+                    ? users.OrderByDescending(u => u.FirstName)
+                    : users.OrderBy(u => u.FirstName),
+
+                _ => isDesc
+                    ? users.OrderByDescending(u => u.Login)
+                    : users.OrderBy(u => u.Login),
+
+            };
+
+            return await users
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
+        }
         public async Task<UserDetailsDto?> GetUserDetailsDtoAsync(int userId)
-            => await _practWorkDbContext.Users
+            => await practWorkDbContext.Users
                 .Include(u => u.Role)
                 .Where(u => u.Id == userId)
                 .Select(u => new UserDetailsDto
@@ -63,11 +76,11 @@ namespace PractWorkLibrary.Services
             if (createUserDto is null)
                 throw new Exception("Данные пользователя не указаны");
 
-            var roleExists = await _practWorkDbContext.Roles.AnyAsync(r => r.Id == createUserDto.RoleId);
+            var roleExists = await practWorkDbContext.Roles.AnyAsync(r => r.Id == createUserDto.RoleId);
             if (!roleExists)
                 throw new Exception("Такой роли не сущетвует");
 
-            var vaildateUserData = _dataValidator.CheckUserDataValidationAsync(
+            var vaildateUserData = dataValidator.CheckUserDataValidationAsync(
                 createUserDto.Login,
                 createUserDto.Email,
                 createUserDto.PhoneNumber,
@@ -76,16 +89,16 @@ namespace PractWorkLibrary.Services
             if (!vaildateUserData.isValid)
                 throw new ValidationException(vaildateUserData.error);
 
-            var availableUserData = await _dataAvailabilityChecker.CheckUserDataAvailabilityAsync(
+            var (isAvailable, error) = await dataAvailabilityChecker.CheckUserDataAvailabilityAsync(
                 createUserDto.Login,
                 createUserDto.Email,
                 createUserDto.PhoneNumber);
 
-            if (!availableUserData.isAvailable)
-                throw new Exception(availableUserData.error);
+            if (!isAvailable)
+                throw new Exception(error);
 
 
-            var passwordHash = _passwordHasher.PasswordHashing(createUserDto.Password);
+            var passwordHash = passwordHasher.PasswordHashing(createUserDto.Password);
 
             var newUser = new User
             {
@@ -98,31 +111,28 @@ namespace PractWorkLibrary.Services
                 RoleId = createUserDto.RoleId
             };
 
-            await _practWorkDbContext.Users.AddAsync(newUser);
-            await _practWorkDbContext.SaveChangesAsync();
+            await practWorkDbContext.Users.AddAsync(newUser);
+            await practWorkDbContext.SaveChangesAsync();
         }
 
         public async Task UpdateUserAsync(int userId, UpdateUserDto updateUserDto, string password)
         {
-            if (updateUserDto is null)
-                throw new ArgumentNullException("Данные пользователя не указаны");
+            ArgumentNullException.ThrowIfNull(updateUserDto);
 
-            var user = await _practWorkDbContext.Users.FirstOrDefaultAsync(u => u.Id == userId);
-            if (user is null)
-                throw new ArgumentNullException("Пользователь не найден");
+            var user = await practWorkDbContext.Users.FirstOrDefaultAsync(u => u.Id == userId)
+                ?? throw new ArgumentNullException("Пользователь не найден");
 
-            if (password is null)
-                throw new ArgumentNullException("Пароль пуст");
+            ArgumentNullException.ThrowIfNull(password);
 
-            if (!_passwordHasher.PasswordVerification(password, user.PasswordHash))
+            if (!passwordHasher.PasswordVerification(password, user.PasswordHash))
                 throw new Exception("Неверный пароль");
 
 
-            var roleExists = await _practWorkDbContext.Roles.AnyAsync(r => r.Id == updateUserDto.RoleId);
+            var roleExists = await practWorkDbContext.Roles.AnyAsync(r => r.Id == updateUserDto.RoleId);
             if (!roleExists)
                 throw new Exception("Такой роли не существует");
 
-            var vaildateUserData = _dataValidator.CheckUserDataValidationAsync(
+            var vaildateUserData = dataValidator.CheckUserDataValidationAsync(
                 updateUserDto.Login,
                 updateUserDto.Email,
                 updateUserDto.PhoneNumber);
@@ -130,14 +140,14 @@ namespace PractWorkLibrary.Services
             if (!vaildateUserData.isValid)
                 throw new ValidationException(vaildateUserData.error);
 
-            var availableUserData = await _dataAvailabilityChecker.CheckUserDataAvailabilityAsync(
+            var (isAvailable, error) = await dataAvailabilityChecker.CheckUserDataAvailabilityAsync(
                 updateUserDto.Login,
                 updateUserDto.Email,
                 updateUserDto.PhoneNumber,
                 userId);
 
-            if (!availableUserData.isAvailable)
-                throw new Exception(availableUserData.error);
+            if (!isAvailable)
+                throw new Exception(error);
 
             if(updateUserDto.FirstName != null)
                 user.FirstName = updateUserDto.FirstName;
@@ -149,17 +159,16 @@ namespace PractWorkLibrary.Services
             user.PhoneNumber = updateUserDto.PhoneNumber;
             user.RoleId = updateUserDto.RoleId;
 
-            await _practWorkDbContext.SaveChangesAsync();
+            await practWorkDbContext.SaveChangesAsync();
         }
 
         public async Task DeleteUserAsync(int userId)
         {
-            var user = await _practWorkDbContext.Users.FirstOrDefaultAsync(u => u.Id == userId);
-            if (user is null)
-                throw new Exception("Пользователь не найден");
+            var user = await practWorkDbContext.Users.FirstOrDefaultAsync(u => u.Id == userId)
+                ?? throw new Exception("Пользователь не найден");
 
-            _practWorkDbContext.Users.Remove(user);
-            await _practWorkDbContext.SaveChangesAsync();
+            practWorkDbContext.Users.Remove(user);
+            await practWorkDbContext.SaveChangesAsync();
         }
     }
 }

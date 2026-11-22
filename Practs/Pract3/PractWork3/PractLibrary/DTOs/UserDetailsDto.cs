@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace PractLibrary.DTOs
+﻿namespace PractLibrary.DTOs
 {
     public class UserDetailsDto
     {

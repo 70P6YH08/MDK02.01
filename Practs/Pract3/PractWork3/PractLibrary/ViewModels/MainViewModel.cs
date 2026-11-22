@@ -1,28 +1,19 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using PractWorkLibrary.DTOs;
-using PractWorkLibrary.Services;
-using System;
-using System.Collections.Generic;
+using PractLibrary.DTOs;
+using PractLibrary.Services;
 using System.Collections.ObjectModel;
-using System.Text;
 
 namespace PractLibrary.ViewModels
 {
-    public partial class MainViewModel : ObservableObject
+    public partial class MainViewModel(UserService userService) : ObservableObject
     {
-        private UserService _userService;
+        private readonly UserService _userService = userService;
 
         [ObservableProperty]
         private ObservableCollection<UserDto> _userDtos = new();
 
-        public MainViewModel(UserService userService)
-        {
-            _userService = userService;
-            _userDtos = _userService.GetUserDtosAsync();
-        }
-
-        [RelayCommand]
+        //[RelayCommand]
 
     }
 }

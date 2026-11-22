@@ -1,24 +1,18 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PractLibrary.DTOs;
-using PractWorkLibrary.Contexts;
-using PractWorkLibrary.Models;
+using PractLibrary.Contexts;
+using PractLibrary.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace PractLibrary.Services
 {
-    public class RoleService
+    public class RoleService(PractWorkDbContext practWorkDbContext)
     {
-        private readonly PractWorkDbContext _practWorkDbContext;
-
-        public RoleService(PractWorkDbContext practWorkDbContext)
-        {
-            _practWorkDbContext = practWorkDbContext;
-        }
 
         public async Task<List<RoleDto>?> GetRoleDtosAsync()
-            => await _practWorkDbContext.Roles
+            => await practWorkDbContext.Roles
                 .Select(u => new RoleDto
                 {
                     Id = u.Id,
