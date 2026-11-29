@@ -2,78 +2,79 @@
 using PractLibrary.Services;
 using PractLibrary.Contexts;
 
-using Task1;
-
-public class Program
+namespace Task1
 {
-    private readonly UsersMenuActions _usersMenu;
-
-    public Program()
+    public class Program
     {
-        var practWorkDbContext = new PractWorkDbContext();
-        var dataValidator = new DataValidator();
-        var passwordHasher = new PasswordHasher();
-        var dataAvailabilityChecker = new DataAvailabilityChecker(practWorkDbContext);
+        private readonly UsersMenuActions _usersMenu;
 
-        var userService = new UserService(
-            practWorkDbContext,
-            dataValidator,
-            passwordHasher,
-            dataAvailabilityChecker);
-
-        var roleService = new RoleService(practWorkDbContext);
-
-        var consoleHelper = new ConsoleHelper();
-        var consoleNavigation = new ConsoleNavigation();
-        var dataFormater = new DataFormater();
-
-        _usersMenu = new UsersMenuActions(
-            userService,
-            roleService,
-            consoleHelper,
-            consoleNavigation,
-            dataFormater);
-    }
-
-    private static async Task Main()
-    {
-        var program = new Program();
-        await program.RunAsync();
-    }
-
-    private async Task RunAsync()
-    {
-        while (true)
+        public Program()
         {
-            Console.Clear();
+            var practWorkDbContext = new PractWorkDbContext();
+            var dataValidator = new DataValidator();
+            var passwordHasher = new PasswordHasher();
+            var dataAvailabilityChecker = new DataAvailabilityChecker(practWorkDbContext);
 
-            Console.WriteLine($"=====УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ=====\n");
-            Console.WriteLine("[1] - Просмотр пользователей");
-            Console.WriteLine("[2] - Просмотр деталей пользователя");
-            Console.WriteLine("[3] - Изменение данных пользователя");
-            Console.WriteLine("[4] - Добавление пользователя");
-            Console.WriteLine("[5] - Удаление пользователя");
-            Console.WriteLine("[Esc] - Выход из приложения");
+            var userService = new UserService(
+                practWorkDbContext,
+                dataValidator,
+                passwordHasher,
+                dataAvailabilityChecker);
 
-            var key = Console.ReadKey(true);
+            var roleService = new RoleService(practWorkDbContext);
 
-            switch (key.Key)
+            var consoleHelper = new ConsoleHelper();
+            var consoleNavigation = new ConsoleNavigation();
+            var dataFormater = new DataFormater();
+
+            _usersMenu = new UsersMenuActions(
+                userService,
+                roleService,
+                consoleHelper,
+                consoleNavigation,
+                dataFormater);
+        }
+
+        private static async Task Main()
+        {
+            var program = new Program();
+            await program.RunAsync();
+        }
+
+        private async Task RunAsync()
+        {
+            while (true)
             {
-                case ConsoleKey.D1:
-                    await _usersMenu.UsersViewAsync();
-                    break;
-                case ConsoleKey.D2:
-                    await _usersMenu.UserDetailsViewAsync();
-                    break;
-                case ConsoleKey.D3:
-                    await _usersMenu.UpdateUserViewAsync();
-                    break;
-                case ConsoleKey.D4:
-                    await _usersMenu.InsertUserViewAsync();
-                    break;
-                case ConsoleKey.D5:
-                    await _usersMenu.DeleteUserViewAsync();
-                    break;
+                Console.Clear();
+
+                Console.WriteLine($"=====УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ=====\n");
+                Console.WriteLine("[1] - Просмотр пользователей");
+                Console.WriteLine("[2] - Просмотр деталей пользователя");
+                Console.WriteLine("[3] - Изменение данных пользователя");
+                Console.WriteLine("[4] - Добавление пользователя");
+                Console.WriteLine("[5] - Удаление пользователя");
+                Console.WriteLine("[Esc] - Выход из приложения");
+
+                var key = Console.ReadKey(true);
+
+                switch (key.Key)
+                {
+                    case ConsoleKey.D1:
+                        await _usersMenu.UsersViewAsync();
+                        break;
+                    case ConsoleKey.D2:
+                        await _usersMenu.UserDetailsViewAsync();
+                        break;
+                    case ConsoleKey.D3:
+                        await _usersMenu.UpdateUserViewAsync();
+                        break;
+                    case ConsoleKey.D4:
+                        await _usersMenu.InsertUserViewAsync();
+                        break;
+                    case ConsoleKey.D5:
+                        await _usersMenu.DeleteUserViewAsync();
+                        break;
+                }
             }
         }
     }

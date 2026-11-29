@@ -16,45 +16,17 @@ namespace PractLibrary.Services
         public async Task<int> GetUsersCountAsync()
             => await practWorkDbContext.Users.CountAsync();
 
-        public async Task<List<UserDto>?> GetUserDtosAsync(
-            int pageNumber,
-            int pageSize,
-            string? filter = "",
-            string? sortBy = "Login",
-            bool isDesc = false
-            )
+        public async Task<List<UserDto>?> GetUserDtosAsync()
         {
-            var users = practWorkDbContext.Users
-                .Where(u => u.FirstName.Contains(filter)
-                    || u.Login.Contains(filter)
-                    || u.Role.Name.Contains(filter))
+            return await practWorkDbContext.Users
                 .Select(u => new UserDto
                 {
+                    Id = u.Id,
                     FirstName = u.FirstName,
                     Login = u.Login,
                     UserRole = u.Role.Name
-                });
+                }).ToListAsync();
 
-            users = sortBy switch
-            {
-                "Role" => isDesc
-                    ? users.OrderByDescending(u => u.UserRole)
-                    : users.OrderBy(u => u.UserRole),
-
-                "Name" => isDesc
-                    ? users.OrderByDescending(u => u.FirstName)
-                    : users.OrderBy(u => u.FirstName),
-
-                _ => isDesc
-                    ? users.OrderByDescending(u => u.Login)
-                    : users.OrderBy(u => u.Login),
-
-            };
-
-            return await users
-                .Skip((pageNumber - 1) * pageSize)
-                .Take(pageSize)
-                .ToListAsync();
         }
         public async Task<UserDetailsDto?> GetUserDetailsDtoAsync(int userId)
             => await practWorkDbContext.Users

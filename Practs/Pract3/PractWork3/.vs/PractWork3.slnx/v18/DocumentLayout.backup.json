@@ -3,8 +3,52 @@
   "WorkspaceRootPath": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\task2\\viewmodels\\userdetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|solutionrelative:task2\\viewmodels\\userdetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\task2\\views\\userdetailswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|solutionrelative:task2\\views\\userdetailswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\practlibrary\\dtos\\userdetailsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|solutionrelative:practlibrary\\dtos\\userdetailsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\task2\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|solutionrelative:task2\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\task2\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|solutionrelative:task2\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\task2\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|solutionrelative:task2\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\task2\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAD1EA0E-D176-409D-8A39-988F16638006}|Task2\\Task2.csproj|solutionrelative:task2\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\practlibrary\\dtos\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|solutionrelative:practlibrary\\dtos\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\practlibrary\\dtos\\updateuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|solutionrelative:practlibrary\\dtos\\updateuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\practlibrary\\services\\roleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|solutionrelative:practlibrary\\services\\roleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\practlibrary\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|solutionrelative:practlibrary\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\mdk02.01\\practs\\pract3\\practwork3\\practlibrary\\services\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C2C91D7B-26F6-4655-8AF5-6B54D0D32A32}|PractLibrary\\PractLibrary.csproj|solutionrelative:practlibrary\\services\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -13,8 +57,8 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedHeight": 1361,
-          "SelectedChildIndex": 9,
+          "DockedHeight": 1643,
+          "SelectedChildIndex": 10,
           "Children": [
             {
               "$type": "Bookmark",
@@ -54,7 +98,149 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UserDetailsWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\Task2\\Views\\UserDetailsWindow.xaml",
+              "RelativeDocumentMoniker": "Task2\\Views\\UserDetailsWindow.xaml",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\Task2\\Views\\UserDetailsWindow.xaml",
+              "RelativeToolTip": "Task2\\Views\\UserDetailsWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T11:25:14.541Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "UserDetailsViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\Task2\\ViewModels\\UserDetailsViewModel.cs",
+              "RelativeDocumentMoniker": "Task2\\ViewModels\\UserDetailsViewModel.cs",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\Task2\\ViewModels\\UserDetailsViewModel.cs",
+              "RelativeToolTip": "Task2\\ViewModels\\UserDetailsViewModel.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAlwDwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T11:30:54.133Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "UpdateUserDto.cs",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\DTOs\\UpdateUserDto.cs",
+              "RelativeDocumentMoniker": "PractLibrary\\DTOs\\UpdateUserDto.cs",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\DTOs\\UpdateUserDto.cs",
+              "RelativeToolTip": "PractLibrary\\DTOs\\UpdateUserDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T11:51:12.612Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\Services\\UserService.cs",
+              "RelativeDocumentMoniker": "PractLibrary\\Services\\UserService.cs",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\Services\\UserService.cs",
+              "RelativeToolTip": "PractLibrary\\Services\\UserService.cs",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAIwF4AAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T11:50:11.36Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PasswordHasher.cs",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\Services\\PasswordHasher.cs",
+              "RelativeDocumentMoniker": "PractLibrary\\Services\\PasswordHasher.cs",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\Services\\PasswordHasher.cs",
+              "RelativeToolTip": "PractLibrary\\Services\\PasswordHasher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T11:50:05.652Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "RoleService.cs",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\Services\\RoleService.cs",
+              "RelativeDocumentMoniker": "PractLibrary\\Services\\RoleService.cs",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\Services\\RoleService.cs",
+              "RelativeToolTip": "PractLibrary\\Services\\RoleService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T11:48:47.361Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UserDetailsDto.cs",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\DTOs\\UserDetailsDto.cs",
+              "RelativeDocumentMoniker": "PractLibrary\\DTOs\\UserDetailsDto.cs",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\DTOs\\UserDetailsDto.cs",
+              "RelativeToolTip": "PractLibrary\\DTOs\\UserDetailsDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T11:35:15.578Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\Task2\\App.xaml.cs",
+              "RelativeDocumentMoniker": "Task2\\App.xaml.cs",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\Task2\\App.xaml.cs",
+              "RelativeToolTip": "Task2\\App.xaml.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAA1wB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T11:26:21.688Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\Task2\\Views\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Task2\\Views\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\Task2\\Views\\MainWindow.xaml.cs",
+              "RelativeToolTip": "Task2\\Views\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T11:22:09.761Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "UserDto.cs",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\DTOs\\UserDto.cs",
+              "RelativeDocumentMoniker": "PractLibrary\\DTOs\\UserDto.cs",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\PractLibrary\\DTOs\\UserDto.cs",
+              "RelativeToolTip": "PractLibrary\\DTOs\\UserDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T11:05:46.594Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\Task2\\ViewModels\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "Task2\\ViewModels\\MainViewModel.cs",
+              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\Task2\\ViewModels\\MainViewModel.cs",
+              "RelativeToolTip": "Task2\\ViewModels\\MainViewModel.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAAAHgAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T12:25:50.14Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\MDK02.01\\Practs\\Pract3\\PractWork3\\Task2\\Views\\MainWindow.xaml",
               "RelativeDocumentMoniker": "Task2\\Views\\MainWindow.xaml",

@@ -14,10 +14,10 @@ namespace Task1
         public async Task UsersViewAsync()
         {
             var pageSize = 3;
-            var pageNumber = 1;
+            var currentPage = 1;
 
-            var usersCount = await userService.GetUsersCountAsync();
-            var pagesCount = (int)Math.Ceiling((decimal)usersCount / pageSize);
+            var users = await userService.GetUserDtosAsync();
+            var pagesCount = (int)Math.Ceiling((decimal)users.Count / pageSize);
 
             int addWidth = 2;
 
@@ -29,28 +29,43 @@ namespace Task1
             {
                 Console.Clear();
 
-                var users = await userService.GetUserDtosAsync(
-                    pageNumber: pageNumber,
-                    pageSize: pageSize,
-                    filter: filter,
-                    sortBy: sortBy,
-                    isDesc: isDesc);
+                var filteredUsers = users
+                    .Where(u => u.FirstName.Contains(filter)
+                        || u.Login.Contains(filter)
+                        || u.UserRole.Contains(filter));
+
+                var sortedUsers = sortBy switch
+                {
+                    "Login" => isDesc
+                        ? filteredUsers.OrderByDescending(u => u.Login)
+                        : filteredUsers.OrderBy(u => u.Login),
+                    "Role" => isDesc
+                        ? filteredUsers.OrderByDescending(u => u.UserRole)
+                        : filteredUsers.OrderBy(u => u.UserRole),
+                    "Name" => isDesc
+                        ? filteredUsers.OrderByDescending(u => u.FirstName)
+                        : filteredUsers.OrderBy(u => u.FirstName),
+                    _ => filteredUsers
+                };
+                
+                var prettyUsers = sortedUsers
+                    .Skip((currentPage - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToList();
+
 
                 Console.WriteLine("=====Список пользователей=====\n");
 
-                if (users.Count() <= 0)
-                {
+                if (users is null)
                     Console.WriteLine("Список пользователей пуст\n");
-                    //consoleNavigation.WaitQuit();
-                }
                 else
                 {
                     var usersType = users.GetType().GetGenericArguments()[0];
-                    var userProps = usersType.GetProperties();
+                    var userModel = usersType.GetProperties();
 
                     List<int> widthColumns = new();
 
-                    foreach (var prop in userProps)
+                    foreach (var prop in userModel)
                     {
                         int columnWidth = Math.Max(
                             prop.Name.Length,
@@ -66,25 +81,22 @@ namespace Task1
                     var rowBorder = new string('-', tableWidth);
 
                     Console.WriteLine(rowBorder);
-                    for (int i = 0; i < userProps.Length; i++)
-                    {
-                        Console.Write(dataFormater.DataTableCenter(userProps[i].Name, widthColumns[i]) + "|");
-                    }
-
+                    for (int i = 0; i < userModel.Length; i++)
+                        Console.Write(dataFormater.DataTableCenter(userModel[i].Name, widthColumns[i]) + "|");
                     Console.WriteLine("\n" + rowBorder);
 
-                    foreach (var user in users)
+                    foreach (var user in prettyUsers)
                     {
-                        for (int i = 0; i < userProps.Length; i++)
+                        for (int i = 0; i < userModel.Length; i++)
                         {
-                            var userPropValue = userProps[i].GetValue(user)?.ToString();
+                            var userPropValue = userModel[i].GetValue(user)?.ToString();
                             Console.Write(dataFormater.DataTableCenter(userPropValue, widthColumns[i]) + "|");
                         }
                         Console.WriteLine();
                     }
                     Console.WriteLine(rowBorder + "\n");
 
-                    string pages = $"[{pageNumber} / {pagesCount}]";
+                    string pages = $"[{currentPage} / {pagesCount}]";
                     Console.WriteLine(dataFormater.DataTableCenter(pages, tableWidth) + "\n");
                 }
 
@@ -106,12 +118,12 @@ namespace Task1
                 switch ((key.Key, key.Modifiers))
                 {
                     case (ConsoleKey.LeftArrow, ConsoleModifiers.None):
-                        if (pageNumber > 1)
-                            pageNumber--;
+                        if (currentPage > 1)
+                            currentPage--;
                         break;
                     case (ConsoleKey.RightArrow, ConsoleModifiers.None):
-                        if (pageNumber < pagesCount)
-                            pageNumber++;
+                        if (currentPage < pagesCount)
+                            currentPage++;
                         break;
                     case (ConsoleKey.Escape, ConsoleModifiers.None):
                         return;
@@ -284,11 +296,10 @@ namespace Task1
 
             if (roles == null)
             {
-                Console.WriteLine("Список ролей пуст");
+                Console.WriteLine("Список ролей пуст. Добавление пользователя невозможно");
                 consoleNavigation.WaitQuit();
                 return;
-            }
-            ;
+            };
 
             Console.WriteLine("=====Список ролей=====");
             foreach (var role in roles)

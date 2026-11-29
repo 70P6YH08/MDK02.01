@@ -3,31 +3,44 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:Views.Task2"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-                <DockPanel>
-                    <TextBlock Text="Поиск" Width="50" Grid.Column="0" HorizontalAlignment="Left"/>
-                    <TextBox Width="200" Grid.Column="1" HorizontalAlignment="Left"/>
-                </DockPanel>
+        Title="MainWindow" Height="450" Width="800" Background="#59a" FontWeight="Bold">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadUserDtosCommand}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="5 5 5 0">
+            <TextBlock Text="Поиск" Width="50" Grid.Column="0" HorizontalAlignment="Left"/>
+            <TextBox Width="200" Grid.Column="1" HorizontalAlignment="Left" Text="{Binding SearchField, UpdateSourceTrigger=PropertyChanged}"/>
+        </DockPanel>
 
-            <DataGrid ItemsSource="{Binding Users}" Grid.ColumnSpan="2" Grid.Row="1" Margin="0 10 0 10">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Логин" Binding="{Binding Login}"/>
-                            <DataGridTextColumn Header="Роль" Binding="{Binding UserRole}"/>
-                            <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
+        <DataGrid ItemsSource="{Binding DisplayedUsers}" SelectedItem="{Binding SelectedUser}" Background="#7bc"
+                      Grid.ColumnSpan="2" Grid.Row="1" Margin="0 10 0 10" AutoGenerateColumns="False">
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Удалить" Command="{Binding DeleteUserCommand}"/>
+                    <MenuItem Header="Просмотр" Command="{Binding ReviewUserCommand}"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Логин" Binding="{Binding Login}"/>
+                <DataGridTextColumn Header="Роль" Binding="{Binding UserRole}"/>
+                <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}"/>
+            </DataGrid.Columns>
+        </DataGrid>
 
-                <DockPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0 0 0 10">
-                    <Button Content="&lt;" Width="20" Margin="0 0 5 0"/>
-                    <Button Content="&gt;" Width="20"/>
-                </DockPanel>
-            </Grid>
+        <DockPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0 0 0 10">
+            <Button Content="&lt;" Width="20" Margin="0 0 5 0" Command="{Binding PrevPageCommand}"/>
+            <Button Content="&gt;" Width="20" Command="{Binding NextPageCommand}"/>
+        </DockPanel>
+    </Grid>
 </Window>
